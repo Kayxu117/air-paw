@@ -1,0 +1,9 @@
+{
+  "name": "air-paw",
+  "private": true,
+  "type": "module",
+  "description": "掌心喵 · 隔空撸猫（MediaPipe Tasks Vision 手势识别）",
+  "scripts": {
+    "start": "python -m http.server 5173"
+  }
+}

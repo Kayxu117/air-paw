@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "dom": {
+    "mediaDevices": true,
+    "secureContext": true,
+    "origin": "http://127.0.0.1:5173"
+  },
+  "samples": [
+    {
+      "t": 1,
+      "camera": true,
+      "landmarker": true,
+      "delegate": "GPU",
+      "running": true,
+      "fps": 0,
+      "hands": 0
+    },
+    {
+      "t": 2,
+      "camera": true,
+      "landmarker": true,
+      "delegate": "GPU",
+      "running": true,
+      "fps": 4,
+      "hands": 0
+    }
+  ],
+  "after": {
+    "state": {
+      "camera": true,
+      "landmarker": true,
+      "delegate": "GPU",
+      "running": true,
+      "fps": 4,
+      "hands": 0,
+      "present": false,
+      "gesture": null,
+      "details": {},
+      "features": null,
+      "model": {
+        "loaded": true,
+        "name": "橘子猫",
+        "clips": [
+          "Approach",
+          "Armature|Armature|Idle Alert",
+          "Armature|Armature|Lie_Down",
+          "Armature|Armature|Roll_Over",
+          "HeadTiltRub",
+          "HeadTiltSniff",
+          "PawSwat",
+          "SitAndWatch"
+        ],
+        "currentAction": "idle",
+        "currentClip": "SitAndWatch"
+      }
+    },
+    "error": "",
+    "conn": "手势已连接",
+    "overlayHidden": true,
+    "cameraCardVisible": true,
+    "videoSize": [
+      640,
+      480
+    ]
+  },
+  "gestureSim": {
+    "pinch": true,
+    "approach": false,
+    "released": true,
+    "state": {
+      "loaded": true,
+      "name": "橘子猫",
+      "clips": [
+        "Approach",
+        "Armature|Armature|Idle Alert",
+        "Armature|Armature|Lie_Down",
+        "Armature|Armature|Roll_Over",
+        "HeadTiltRub",
+        "HeadTiltSniff",
+        "PawSwat",
+        "SitAndWatch"
+      ],
+      "currentAction": "idle",
+      "currentClip": "SitAndWatch"
+    }
+  },
+  "logs": [
+    "CONSOLE I1209 02:55:49.920000 1880752 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL",
+    "CONSOLE W1209 02:55:49.924000 1880752 gl_context.cc:1060] OpenGL error checking is disabled",
+    "CONSOLE Graph successfully started running."
+  ]
+}

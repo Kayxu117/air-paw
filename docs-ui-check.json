@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "base": {
+    "oldFloat": false,
+    "helpFloat": true,
+    "helpModal": false,
+    "helpVisible": false,
+    "buttons": 14,
+    "names": [
+      "橘子猫",
+      "橘白猫",
+      "金虎斑",
+      "炭灰猫",
+      "灰白猫",
+      "蜜橘猫",
+      "奶牛猫",
+      "奶油猫",
+      "灰蓝猫",
+      "灰虎斑",
+      "三花猫",
+      "奶黄猫",
+      "墨灰猫",
+      "白帽猫"
+    ],
+    "thumbs": 14
+  },
+  "ui": {
+    "viaApi": false,
+    "opened": true,
+    "large": true,
+    "largeW": "734px",
+    "collapsed": true,
+    "closed": true
+  }
+}

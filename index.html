@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ed" />
+  <meta name="description" content="使用 MediaPipe HandLandmarker 手势识别的 3D 治愈系隔空撸猫小游戏" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>掌心喵 · 隔空撸猫</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <!-- 手势识别使用 @mediapipe/tasks-vision（HandLandmarker · VIDEO 模式），
+       运行文件已内置在 vendor/tasks-vision，模块内部通过 ES Module 引入，无需额外脚本标签。 -->
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-paw" viewBox="0 0 24 24"><path d="M8.2 10.1c1.2-.2 1.8-1.8 1.5-3.4-.3-1.7-1.3-2.8-2.5-2.7-1.2.2-1.8 1.8-1.5 3.5.3 1.6 1.3 2.8 2.5 2.6Zm7.6 0c-1.2-.2-1.8-1.8-1.5-3.4.3-1.7 1.3-2.8 2.5-2.7 1.2.2 1.8 1.8 1.5 3.5-.3 1.6-1.3 2.8-2.5 2.6ZM4.2 15.4c-1.3-.4-1.8-2-1.1-3.5.7-1.5 2-2.4 3.2-2 1.2.5 1.5 2.1.8 3.6-.7 1.5-1.8 2.3-2.9 1.9Zm15.6 0c1.3-.4 1.8-2 1.1-3.5-.7-1.5-2-2.4-3.2-2-1.2.5-1.5 2.1-.8 3.6.7 1.5 1.8 2.3 2.9 1.9ZM12 11.3c-3.2 0-6.1 4.1-5.5 6.8.5 2.2 2.5 1.7 5.5 1.2 3 .5 5 1 5.5-1.2.6-2.7-2.3-6.8-5.5-6.8Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 5.5 9.2 4h5.6L16 5.5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6m2-8c2.7 2.7 2.7 7.3 0 10"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 0 1 4.7.7c0 1.8-2.4 2-2.4 3.8m0 2.8h.01"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0v6.8c0 3.2-2.5 5.7-5.7 5.7h-1.5a6 6 0 0 1-4.7-2.3L4 13.2a1.7 1.7 0 0 1 2.6-2.1L8 12.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5h14v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="掌心喵首页">
+        <span class="brand-mark"><svg><use href="#i-paw" /></svg></span>
+        <span><strong>掌心喵</strong><small>AIR PAW · 隔空撸猫</small></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-text">试玩模式</span></div>
+        <button class="icon-button" id="sound-toggle" aria-label="关闭音效" title="音效开关"><svg><use href="#i-sound" /></svg></button>
+        <button class="icon-button" id="help-open" aria-label="查看新手帮助" title="新手帮助"><svg><use href="#i-help" /></svg></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="play-card" aria-label="猫咪互动舞台">
+        <div class="stage-heading">
+          <div><span class="eyebrow">YOUR DAILY DOSE OF PURR</span><h1 class="tagline" id="tagline" title="双击可以改成自己的话">今天，也要好好撸猫。</h1></div>
+          <div class="mood-pill"><span class="expression-thumb" id="expression-thumb"></span><span id="mood-label">等待贴贴</span></div>
+        </div>
+
+        <div class="cat-stage" id="cat-stage">
+          <div class="stage-decoration decor-one">✦</div><div class="stage-decoration decor-two">✧</div>
+          <div id="three-container" aria-label="可互动的 3D 猫咪"></div>
+          <div class="hand-cursor" id="hand-cursor"><span></span></div>
+          <div class="zone-hint" id="zone-hint">摸摸头部</div>
+          <div class="camera-card is-hidden" id="camera-card">
+            <video id="camera-video" playsinline muted></video>
+            <span><i></i> 手势采集中</span>
+          </div>
+          <div class="start-overlay" id="start-overlay">
+            <div class="start-illustration"><svg><use href="#i-hand" /></svg><span>✦</span></div>
+            <h2>伸出手，猫咪就在这里</h2>
+            <p>开启前置摄像头，用手掌轻轻抚摸它。<br />画面仅在本地处理，不会上传。</p>
+            <button class="primary-button" id="camera-start"><svg><use href="#i-camera" /></svg>开启摄像头</button>
+            <button class="text-button" id="demo-start">先用鼠标 / 触摸试试 →</button>
+            <small id="camera-error" role="alert"></small>
+          </div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </section>
+
+      <aside class="control-panel" id="control-panel" aria-label="猫咪控制面板">
+        <button class="panel-heading" id="panel-toggle" aria-expanded="true" aria-controls="panel-content">
+          <span><small>MAKE IT YOURS</small><strong>猫咪控制台</strong></span><svg><use href="#i-chevron" /></svg>
+        </button>
+        <div class="panel-content" id="panel-content">
+          <section class="control-section model-section">
+            <div class="section-title"><h2>选择猫咪</h2><span id="cat-name">奶油橘猫</span></div>
+            <div class="model-grid" id="model-grid" aria-label="猫咪模型库"></div>
+            <label class="upload-button" for="model-upload"><svg><use href="#i-upload" /></svg>导入自己的猫咪模型<input id="model-upload" type="file" accept=".glb,model/gltf-binary" hidden /></label>
+            <p class="micro-copy">支持透明 PNG / WebP，仅保存在当前页面</p>
+          </section>
+
+          <section class="control-section parameter-section">
+            <div class="section-title"><h2>互动参数</h2><button class="reset-button" id="reset-settings">重置</button></div>
+            <label class="range-control" for="cat-body"><span>体型 <output id="cat-body-value">100%</output></span><input id="cat-body" type="range" min="75" max="130" value="100" step="1" /><span class="range-labels"><small>瘦</small><small>胖</small></span></label>
+            <label class="range-control" for="sensitivity"><span>手势灵敏度 <em class="range-badge" id="sensitivity-level">标准</em><output id="sensitivity-value">65%</output></span><input id="sensitivity" type="range" min="20" max="95" value="65" step="1" /><span class="range-labels"><small>迟钝</small><small>极灵敏</small></span></label>
+          </section>
+
+          <section class="control-section live-section">
+            <div class="section-title"><h2>互动状态</h2><span class="live-badge"><i></i>LIVE</span></div>
+            <dl class="stats-grid">
+              <div><dt>抚摸部位</dt><dd id="stat-zone">—</dd></div>
+              <div><dt>手掌速度</dt><dd id="stat-speed">0.0</dd></div>
+              <div><dt>当前动作</dt><dd id="stat-action">待机呼吸</dd></div>
+              <div><dt>识别手势</dt><dd id="stat-gesture">—</dd></div>
+              <div><dt>识别帧率</dt><dd id="stat-fps">—</dd></div>
+            </dl>
+            <div class="affection-label"><span>亲密值 <em class="affection-badge" id="affection-badge" hidden>💞 满值</em></span><span class="affection-side"><strong id="affection-value">0%</strong><button type="button" class="affection-reset" id="affection-reset" title="清空累计的亲密值">重置</button></span></div>
+            <div class="affection-track" id="affection-track"><span id="affection-bar"></span></div>
+          </section>
+          <div class="privacy-note"><span>✓</span>本地识别 · 无需注册 · 支持触屏</div>
+        </div>
+      </aside>
+    </main>
+    <footer><span>用一点温柔，换一声呼噜。</span><span>Three.js × MediaPipe Tasks Vision</span></footer>
+  </div>
+
+  <!-- 新手帮助：可拖动 / 折叠 / 放大缩小的悬浮窗，由右上角 ? 打开 -->
+  <section class="help-float" id="help-float" aria-label="新手帮助" aria-hidden="true">
+    <div class="help-float-bar" id="help-float-bar" title="按住拖动">
+      <span class="gesture-float-grip" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>新手帮助</strong>
+      <button type="button" class="help-float-size" id="help-float-size" aria-label="放大帮助窗口" title="放大">⤢</button>
+      <button type="button" class="help-float-toggle" id="help-float-toggle" aria-expanded="true" aria-controls="help-float-body" aria-label="折叠帮助">−</button>
+      <button type="button" class="help-float-close" id="help-float-close" aria-label="关闭帮助">×</button>
+    </div>
+    <div class="help-float-body" id="help-float-body">
+      <span class="eyebrow">NEW FRIEND GUIDE</span><h2>三步成为撸猫高手</h2>
+      <ol><li><strong>让手掌进入画面</strong><p>手掌朝向摄像头，保持 30–60 cm 距离。手掌位置对应猫咪身体部位。</p></li><li><strong>轻轻来回移动</strong><p>速度慢会舒服闭眼，速度快会兴奋；过快可能吓到猫咪。</p></li><li><strong>做一个手势</strong><p>捏合、握拳、招手等手势需要保持一下才会触发，张开手就会释放。</p></li></ol>
+      <h3 class="help-sub">八种手势对照</h3>
+      <ul class="gesture-list">
+        <li><b>张开掌缓慢下压</b><span>眯眼轻晃 · 呼噜</span></li>
+        <li><b>张开掌空中画圈</b><span>歪头靠近 · 蹭手</span></li>
+        <li><b>捏合静止</b><span>耳抖 · 脸颊轻挤</span></li>
+        <li><b>连续招手</b><span>主动靠近 · 尾巴竖起</span></li>
+        <li><b>掌心朝前静止</b><span>坐下看向手</span></li>
+        <li><b>握拳静止</b><span>歪头 · 嗅嗅拳头</span></li>
+        <li><b>竖食指上下轻点</b><span>伸爪扑握</span></li>
+        <li><b>张开掌缓慢后退</b><span>坐下目送 · 情绪平复</span></li>
+      </ul>
+      <div class="help-tip">摄像头需要 localhost 或 HTTPS 环境。识别不稳定时，调低灵敏度；移动端横屏体验更佳。调试可访问 <code>?debug=1</code>。</div>
+    </div>
+  </section>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

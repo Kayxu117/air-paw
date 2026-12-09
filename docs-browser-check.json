@@ -1,0 +1,150 @@
+{
+  "initial": {
+    "title": "掌心喵 · 隔空撸猫",
+    "buttons": 14,
+    "pending": 0,
+    "catName": "橘子猫",
+    "state": {
+      "camera": false,
+      "landmarker": false,
+      "delegate": null,
+      "running": false,
+      "fps": 0,
+      "hands": 0,
+      "present": false,
+      "gesture": null,
+      "details": {},
+      "features": null,
+      "model": {
+        "loaded": true,
+        "name": "橘子猫",
+        "clips": [
+          "Approach",
+          "Armature|Armature|Idle Alert",
+          "Armature|Armature|Lie_Down",
+          "Armature|Armature|Roll_Over",
+          "HeadTiltRub",
+          "HeadTiltSniff",
+          "PawSwat",
+          "SitAndWatch"
+        ],
+        "currentAction": "idle",
+        "currentClip": "SitAndWatch"
+      }
+    }
+  },
+  "models": [
+    {
+      "i": 0,
+      "name": "橘子猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 1,
+      "name": "橘白猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 2,
+      "name": "金虎斑",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 3,
+      "name": "炭灰猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 4,
+      "name": "灰白猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 5,
+      "name": "蜜橘猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 6,
+      "name": "奶牛猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 7,
+      "name": "奶油猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 8,
+      "name": "灰蓝猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 9,
+      "name": "灰虎斑",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 10,
+      "name": "三花猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 11,
+      "name": "奶黄猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 12,
+      "name": "墨灰猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    },
+    {
+      "i": 13,
+      "name": "白帽猫",
+      "loaded": true,
+      "clips": 8,
+      "action": "idle",
+      "clip": "SitAndWatch"
+    }
+  ]
+}
